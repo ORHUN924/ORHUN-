@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORHUN Haber</title>
+<meta name="description" content="ORHUN Haber: bağımsız dijital haber ve eleştiri sitesi.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--k:#c9101a;--s:#0e0e10;--s2:#19191c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,sans-serif;background:#ececec;color:#111}
+a{color:inherit;text-decoration:none}
+.w{max-width:1280px;margin:auto;padding:0 14px}
+.ust{background:var(--s);color:#ddd;font-size:13px;padding:9px 0}
+header{background:radial-gradient(circle at 65% 130%,#8d0710 0,#2a0407 28%,#0e0e10 55%);color:#fff;padding:20px 0}
+.logo{display:flex;align-items:center;gap:14px}
+.logo b{display:block;font-size:44px;font-weight:900;line-height:1}
+.logo small{display:block;font-size:13px;color:#ccc}
+nav{background:var(--s);color:#fff;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;padding:15px 14px;font-weight:700;font-size:15px;cursor:pointer}
+nav a.on{background:var(--k)}
+.son{display:flex;gap:16px;background:var(--k);color:#fff;padding:12px 16px;margin-top:12px;font-size:14px}
+.son b{white-space:nowrap}
+.grid{display:grid;grid-template-columns:2.1fr 1fr .65fr;gap:12px;margin-top:10px}
+.manset{min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding:30px;color:#fff;background:linear-gradient(120deg,#0e0e10 40%,#6d0a10)}
+.manset h1{font-size:34px;line-height:1.15}
+.et{background:var(--k);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;text-transform:uppercase}
+.yan{display:grid;gap:5px}
+.yan article,.one{background:var(--s2);color:#fff}
+.yan article{display:flex}
+.kutu{width:38%;background:linear-gradient(135deg,#444,#7a0d14)}
+.yan div:last-child{padding:12px}
+.yan span{color:#ff5a3c;font-weight:700;font-size:13px}
+.yan h3{font-size:15px;margin-top:5px}
+.one{padding:16px}
+.one ol{list-style:none;counter-reset:n}
+.one li{counter-increment:n;display:flex;gap:10px;font-size:13px;margin-top:18px}
+.one li:before{content:counter(n);background:var(--k);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.kat{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 30px}
+.kat article{min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;background:linear-gradient(#35414f,#0e0e10)}
+.kat p{font-size:13px;margin-top:4px}
+footer{background:var(--s);color:#aaa;text-align:center;padding:22px;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.kat{grid-template-columns:repeat(2,1fr)}.manset{min-height:300px}.manset h1{font-size:26px}}
+.manset,.kat article,.kutu{background-size:cover;background-position:center}.kat article{height:100%}.detay{max-width:760px;margin:20px auto 40px;background:#fff;padding:24px;line-height:1.6}.detay h1{margin:12px 0;line-height:1.2}.detay img{width:100%;margin:16px 0}.metin{white-space:pre-wrap;margin-top:12px}
+.logo>div{flex:1}.ara{display:flex;gap:6px}.ara input,#suz input{font:inherit;font-size:16px;padding:10px;border:1px solid #aaa;border-radius:6px;min-width:0}.ara button,#suz button,#daha,.paylas a,.paylas button{font:inherit;font-weight:700;background:var(--k);color:#fff;border:0;border-radius:6px;padding:10px 14px;cursor:pointer}#suz,.paylas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.sat{display:block;border-top:1px solid #ddd;padding:12px 0}@media(max-width:700px){.logo{flex-wrap:wrap}.ara{width:100%}.ara input{flex:1}}
+</style>
+</head>
+<body>
+<div class="ust"><div class="w" id="tarih"></div></div>
+<header><div class="w logo">
+<svg width="72" height="60" viewBox="0 0 72 60" aria-hidden="true"><path fill="#d3121c" d="M2 4C30 6 44 24 70 54 46 44 22 40 2 4Z"/><path fill="#8d0710" d="M4 30c16 4 28 14 40 24C28 54 12 48 4 30Z"/></svg>
+<div><b>ORHUN</b><small>Doğru Haber, Güvenilir Kaynak</small></div>
+<form class="ara" action="/" method="get"><input type="search" name="q" placeholder="Haber ara..." aria-label="Haber ara" required><button>Ara</button></form>
+</div></header>
+<nav><div class="w" id="menu"></div></nav>
+<div class="w"><div class="son"><b>SON DAKİKA</b><span id="sondk"></span></div></div>
+<main class="w">
+
+<div class="grid">
+<section class="manset" id="manset"></section>
+<section class="yan" id="yan"></section>
+<aside class="one"><h2>★ Öne Çıkanlar</h2><ol id="one"></ol></aside>
+</div>
+<section class="kat" id="kat"></section>
+</main>
+<footer>© 2026 ORHUN Haber</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient("https://haayrwtsuoycgoxgmxim.supabase.co","sb_publishable_zEoDq5heea9oIx_wrp46wA_Qbh2s0CK");
+const $=id=>document.getElementById(id);
+const temiz=t=>String(t||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let haberler=[];
+const foto=h=>/^https:\/\/[^\s"'()\\]+$/.test(h.resim_url||"")?`background-image:linear-gradient(#0002,#000c),url('${temiz(h.resim_url)}')`:"";
+const link=h=>"?haber="+h.id;
+function ciz(l){
+ const [m,...d]=l;
+ $("manset").innerHTML=m?`<span class="et">${temiz(m.kategori)}</span><h1><a href="${link(m)}">${temiz(m.baslik)}</a></h1><p>${temiz(m.ozet)}</p>`:"<p>Bu bölümde henüz haber yok.</p>";
+ $("manset").style.cssText=m?foto(m):"";
+ $("yan").innerHTML=d.slice(0,4).map(h=>`<a href="${link(h)}"><article><div class="kutu" style="${foto(h)}"></div><div><span>${temiz(h.kategori)}</span><h3>${temiz(h.baslik)}</h3></div></article></a>`).join("");
+ $("kat").innerHTML=l.slice(5).map(h=>`<a href="${link(h)}"><article style="${foto(h)}"><h3>${temiz(h.kategori)}</h3><p>${temiz(h.baslik)}</p></article></a>`).join("");
+}
+["Anasayfa","Ekonomi","Siyaset","İç Gündem","Dış Gündem","Teknoloji","Spor","Sağlık","Kültür & Sanat","Yaşam"].forEach((k,i)=>{
+ const a=document.createElement("a");a.textContent=k;if(!i)a.className="on";
+ a.onclick=()=>{if(location.search){location.href=location.pathname;return}document.querySelector("nav .on").classList.remove("on");a.className="on";ciz(i?haberler.filter(h=>h.kategori===k):haberler)};
+ $("menu").append(a);
+});
+const ar=document.createElement("a");ar.textContent="Arşiv";ar.href="/?arsiv";$("menu").append(ar);
+$("tarih").textContent=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+const tarih=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+function bant(liste){
+ const sec=liste.length?liste:haberler.slice(0,1);
+ if(!sec.length){$("sondk").textContent="Henüz haber eklenmedi";return}
+ let i=0;
+ const goster=()=>{const h=sec[i++%sec.length];$("sondk").innerHTML=`<a href="${link(h)}">${temiz(h.baslik)}</a>`};
+ goster();if(sec.length>1)setInterval(goster,5000);
+}
+function arsiv(q){
+ const main=document.querySelector("main");
+ main.innerHTML=`<section class="detay"><h1>${q?"Arama sonuçları":"Haber Arşivi"}</h1><form id="suz"><input id="kelime" type="search" placeholder="Kelime"><input id="ay" type="month" aria-label="Ay"><button>Göster</button></form><div id="sonuc"></div><button id="daha" hidden>Daha fazla</button></section>`;
+ $("kelime").value=q;
+ let bas=0,sira=0;
+ async function getir(yeni){
+  if(yeni){bas=0;$("sonuc").innerHTML=""}
+  const no=++sira;$("daha").hidden=true;
+  let s=db.from("haberler").select("id,kategori,baslik,ozet,tarih").order("tarih",{ascending:false}).range(bas,bas+19);
+  const k=$("kelime").value.replace(/[,()%_*\\"]/g," ").trim();
+  if(k)s=s.or(["baslik","ozet","icerik"].map(a=>`${a}.ilike.*${k}*`).join(","));
+  if($("ay").value){const [y,m]=$("ay").value.split("-").map(Number);s=s.gte("tarih",new Date(y,m-1,1).toISOString()).lt("tarih",new Date(y,m,1).toISOString())}
+  const {data,error}=await s;
+  if(no!==sira)return;
+  if(error){$("sonuc").innerHTML="<p>Yüklenemedi: "+temiz(error.message)+"</p>";return}
+  $("sonuc").insertAdjacentHTML("beforeend",data.map(h=>`<a class="sat" href="${link(h)}"><small>${temiz(h.kategori)} · ${tarih(h.tarih)}</small><h3>${temiz(h.baslik)}</h3><p>${temiz(h.ozet)}</p></a>`).join(""));
+  if(!bas&&!data.length)$("sonuc").innerHTML="<p>Haber bulunamadı.</p>";
+  bas+=data.length;$("daha").hidden=data.length<20;
+ }
+ $("suz").onsubmit=e=>{e.preventDefault();getir(true)};
+ $("daha").onclick=()=>getir(false);
+ getir(true);
+}
+function paylas(h){
+ const u=location.origin+location.pathname+link(h),e=encodeURIComponent;
+ return `<div class="paylas"><a target="_blank" rel="noopener" href="https://wa.me/?text=${e(h.baslik+" "+u)}">WhatsApp</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(h.baslik)}&url=${e(u)}">X</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">Facebook</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${e(u)}&text=${e(h.baslik)}">Telegram</a><button type="button" id="kopya">Bağlantıyı kopyala</button></div>`;
+}
+(async()=>{
+ const p=new URLSearchParams(location.search),id=p.get("haber");
+ const [son,bayrak]=await Promise.all([
+  db.from("haberler").select("*").order("tarih",{ascending:false}).limit(100),
+  db.from("haberler").select("id,baslik").eq("son_dakika",true).order("tarih",{ascending:false}).limit(5)
+ ]);
+ haberler=son.data||[];
+ bant(bayrak.data||[]);
+ if(id){
+  const r=await db.from("haberler").select("*").eq("id",id).maybeSingle(),h=r.data;
+  document.querySelector("main").innerHTML=h?`<article class="detay"><span class="et">${temiz(h.kategori)}</span><h1>${temiz(h.baslik)}</h1><small>${new Date(h.tarih).toLocaleString("tr-TR")}</small>${foto(h)?`<img src="${temiz(h.resim_url)}" alt="">`:""}<p><b>${temiz(h.ozet)}</b></p><p class="metin">${temiz(h.icerik)}</p>${paylas(h)}</article>`:'<article class="detay"><p>Haber bulunamadı.</p></article>';
+  if(h){document.title=h.baslik+" | ORHUN Haber";$("kopya").onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);$("kopya").textContent="Kopyalandı"}catch(e){prompt("Bağlantı:",u)}}}
+  return;
+ }
+ if(p.has("arsiv")||p.has("q")){document.querySelector("nav .on").classList.remove("on");ar.className="on";return arsiv(p.get("q")||"")}
+ if(son.error){$("manset").innerHTML="<p>Haberler yüklenemedi: "+temiz(son.error.message)+"</p>";return}
+ ciz(haberler);
+ $("one").innerHTML=haberler.slice(0,5).map(h=>`<li><a href="${link(h)}">${temiz(h.baslik)}</a></li>`).join("");
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
