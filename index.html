@@ -77,6 +77,7 @@ function ciz(l){
  const [m,...d]=l;
  $("manset").innerHTML=m?`<span class="et">${temiz(m.kategori)}</span><h1><a href="${link(m)}">${temiz(m.baslik)}</a></h1><p>${temiz(m.ozet)}</p>`:"<p>Bu bölümde henüz haber yok.</p>";
  $("manset").style.cssText=m?foto(m):"";
+ $("manset").style.cursor=m?"pointer":"";$("manset").onclick=m?()=>{location.href=link(m)}:null;
  $("yan").innerHTML=d.slice(0,4).map(h=>`<a href="${link(h)}"><article><div class="kutu" style="${foto(h)}"></div><div><span>${temiz(h.kategori)}</span><h3>${temiz(h.baslik)}</h3></div></article></a>`).join("");
  $("kat").innerHTML=l.slice(5).map(h=>`<a href="${link(h)}"><article style="${foto(h)}"><h3>${temiz(h.kategori)}</h3><p>${temiz(h.baslik)}</p></article></a>`).join("");
 }
