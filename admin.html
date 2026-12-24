@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ORHUN Yönetim</title>
+<style>
+body{font-family:Roboto,Arial,sans-serif;background:#0e0e10;color:#fff;max-width:640px;margin:auto;padding:16px}
+input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;margin:6px 0;border-radius:6px;border:1px solid #444}
+button{background:#c9101a;color:#fff;border:0;font-weight:700}
+.satir{background:#19191c;padding:12px;margin-top:8px;border-radius:6px}.satir button{width:48%;margin-right:2%}
+</style></head><body>
+<h2>ORHUN Yönetim</h2>
+<p id="mesaj" role="status"></p>
+<form id="giris"><input id="eposta" type="email" placeholder="E-posta" required><input id="sifre" type="password" placeholder="Şifre" required><button>Giriş yap</button></form>
+<div id="panel" hidden>
+<form id="form">
+<select id="kategori"><option>Siyaset<option>Ekonomi<option>İç Gündem<option>Dış Gündem<option>Teknoloji<option>Spor<option>Sağlık<option>Kültür &amp; Sanat<option>Yaşam</select>
+<input id="baslik" placeholder="Başlık" required>
+<input id="ozet" placeholder="Kısa özet">
+<textarea id="icerik" rows="10" placeholder="Haber metni"></textarea>
+<input id="resim_url" type="url" placeholder="Fotoğraf bağlantısı (https://...), boş kalabilir">
+<button>Kaydet</button><button type="reset">Temizle / yeni haber</button>
+</form>
+<div id="liste"></div>
+<button id="cikis">Çıkış yap</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient("https://haayrwtsuoycgoxgmxim.supabase.co","sb_publishable_zEoDq5heea9oIx_wrp46wA_Qbh2s0CK");
+const $=id=>document.getElementById(id);
+const temiz=t=>String(t||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const alanlar=["kategori","baslik","ozet","icerik","resim_url"];
+let duzenlenen=null;
+const yaz=t=>{$("mesaj").textContent=t;scrollTo(0,0)};
+async function durum(){
+ const {data}=await db.auth.getSession(),var_=!!data.session;
+ $("giris").hidden=var_;$("panel").hidden=!var_;
+ if(var_)listele();
+}
+async function listele(){
+ const {data,error}=await db.from("haberler").select("*").order("tarih",{ascending:false});
+ if(error)return yaz("Hata: "+error.message);
+ $("liste").innerHTML="";
+ data.forEach(h=>{
+  const d=document.createElement("div");d.className="satir";
+  d.innerHTML=`<p>${temiz(h.baslik)}</p><button type="button">Düzenle</button><button type="button">Sil</button>`;
+  const [duz,sil]=d.querySelectorAll("button");
+  duz.onclick=()=>{duzenlenen=h.id;alanlar.forEach(a=>$(a).value=h[a]||"");yaz("Düzenleniyor: "+h.baslik)};
+  sil.onclick=async()=>{
+   if(!confirm("Bu haber silinsin mi?"))return;
+   const r=await db.from("haberler").delete().eq("id",h.id).select();
+   yaz(r.error||!r.data.length?"Silinemedi. "+(r.error?.message||"Yetkiyi kontrol et."):"Silindi.");
+   if(duzenlenen===h.id)$("form").reset();
+   listele();
+  };
+  $("liste").append(d);
+ });
+}
+$("giris").onsubmit=async e=>{
+ e.preventDefault();
+ const {error}=await db.auth.signInWithPassword({email:$("eposta").value.trim(),password:$("sifre").value});
+ yaz(error?"Giriş yapılamadı: "+error.message:"");durum();
+};
+$("form").onreset=()=>{duzenlenen=null;yaz("")};
+$("form").onsubmit=async e=>{
+ e.preventDefault();
+ const veri=Object.fromEntries(alanlar.map(a=>[a,$(a).value.trim()]));
+ const t=db.from("haberler");
+ const r=await(duzenlenen?t.update(veri).eq("id",duzenlenen):t.insert(veri)).select();
+ if(r.error||!r.data.length)return yaz("Kaydedilemedi: "+(r.error?.message||"Yetkiyi kontrol et."));
+ $("form").reset();yaz("Kaydedildi.");listele();
+};
+$("cikis").onclick=async()=>{await db.auth.signOut();durum()};
+durum();
+</script></body></html>
