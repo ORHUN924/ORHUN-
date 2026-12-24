@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ORHUN Haber</title>
+<meta name="description" content="ORHUN Haber: bağımsız dijital haber ve eleştiri sitesi.">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--k:#c9101a;--s:#0e0e10;--s2:#19191c}
@@ -97,5 +98,7 @@ $("tarih").textContent=new Date().toLocaleDateString("tr-TR",{day:"numeric",mont
  $("one").innerHTML=haberler.slice(0,5).map(h=>`<li><a href="${link(h)}">${temiz(h.baslik)}</a></li>`).join("");
 })();
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
