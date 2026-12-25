@@ -121,7 +121,7 @@ function arsiv(q){
 }
 function paylas(h){
  const u=location.origin+location.pathname+link(h),e=encodeURIComponent;
- return `<div class="paylas"><a target="_blank" rel="noopener" href="https://wa.me/?text=${e(h.baslik+" "+u)}">WhatsApp</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(h.baslik)}&url=${e(u)}">X</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">Facebook</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${e(u)}&text=${e(h.baslik)}">Telegram</a><button type="button" id="kopya">Bağlantıyı kopyala</button></div>`;
+ return `<div class="paylas"><a target="_blank" rel="noopener" href="https://wa.me/?text=${e(h.baslik+" "+u)}">WhatsApp</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(h.baslik)}&url=${e(u)}">X</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">Facebook</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${e(u)}&text=${e(h.baslik)}">Telegram</a><button type="button" id="insta">Instagram</button><button type="button" id="kopya">Bağlantıyı kopyala</button></div>`;
 }
 (async()=>{
  const p=new URLSearchParams(location.search),id=p.get("haber");
@@ -134,7 +134,7 @@ function paylas(h){
  if(id){
   const r=await db.from("haberler").select("*").eq("id",id).maybeSingle(),h=r.data;
   document.querySelector("main").innerHTML=h?`<article class="detay"><span class="et">${temiz(h.kategori)}</span><h1>${temiz(h.baslik)}</h1><small>${new Date(h.tarih).toLocaleString("tr-TR")}</small>${foto(h)?`<img src="${temiz(h.resim_url)}" alt="">`:""}<p><b>${temiz(h.ozet)}</b></p><p class="metin">${temiz(h.icerik)}</p>${paylas(h)}</article>`:'<article class="detay"><p>Haber bulunamadı.</p></article>';
-  if(h){document.title=h.baslik+" | ORHUN Haber";$("kopya").onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);$("kopya").textContent="Kopyalandı"}catch(e){prompt("Bağlantı:",u)}}}
+  if(h){document.title=h.baslik+" | ORHUN Haber";$("insta").onclick=()=>{const u=location.href;navigator.clipboard?.writeText(u).catch(()=>{});if(navigator.share)navigator.share({title:h.baslik,url:u}).catch(()=>{});else{prompt("Bağlantıyı kopyalayıp Instagram'da yapıştır:",u)}};$("kopya").onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);$("kopya").textContent="Kopyalandı"}catch(e){prompt("Bağlantı:",u)}}}
   return;
  }
  if(p.has("arsiv")||p.has("q")){document.querySelector("nav .on").classList.remove("on");ar.className="on";return arsiv(p.get("q")||"")}
